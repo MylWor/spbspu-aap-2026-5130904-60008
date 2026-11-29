@@ -1,10 +1,15 @@
+#include "base-types.hpp"
 #include "rectangle.hpp"
+#include "shape.hpp"
 #include "square.hpp"
 #include "diamond.hpp"
 
+#include <cstddef>
+#include <math.h>
+
+#include <exception>
 #include <iostream>
 #include <iomanip>
-#include <stdexcept>
 #include <cmath>
 #include <cctype>
 
@@ -17,7 +22,7 @@ void printInfo(Shape** shapes, std::size_t count, const char* title)
 
   double minX = 0, maxX = 0, minY = 0, maxY = 0;
   if (count > 0) {
-    rectangle_t firstRect = shapes[0]->getFrameRect();
+    rectangle_t const firstRect = shapes[0]->getFrameRect();
     minX = firstRect.pos.x - firstRect.width / 2.0;
     maxX = firstRect.pos.x + firstRect.width / 2.0;
     minY = firstRect.pos.y - firstRect.height / 2.0;
@@ -25,18 +30,18 @@ void printInfo(Shape** shapes, std::size_t count, const char* title)
   }
 
   for (std::size_t i = 0; i < count; ++i) {
-    double area = shapes[i]->getArea();
+    double const area = shapes[i]->getArea();
     totalArea += area;
 
-    rectangle_t rect = shapes[i]->getFrameRect();
+    rectangle_t const rect = shapes[i]->getFrameRect();
 
     std::cout << i + 1 << ": area=" << area << " frame=(" << rect.width << ", " << rect.height << ", " << rect.pos.x
               << ", " << rect.pos.y << ")\n";
 
-    double left = rect.pos.x - rect.width / 2.0;
-    double right = rect.pos.x + rect.width / 2.0;
-    double bottom = rect.pos.y - rect.height / 2.0;
-    double top = rect.pos.y + rect.height / 2.0;
+    double const left = rect.pos.x - rect.width / 2.0;
+    double const right = rect.pos.x + rect.width / 2.0;
+    double const bottom = rect.pos.y - rect.height / 2.0;
+    double const top = rect.pos.y + rect.height / 2.0;
 
     if (left < minX) {
       minX = left;
@@ -59,7 +64,7 @@ void printInfo(Shape** shapes, std::size_t count, const char* title)
 void scaleFigures(Shape** shapes, std::size_t count, const point_t& pivot, double k)
 {
   for (std::size_t i = 0; i < count; ++i) {
-    point_t center = shapes[i]->getFrameRect().pos;
+    point_t const center = shapes[i]->getFrameRect().pos;
     point_t newCenter;
     newCenter.x = pivot.x + k * (center.x - pivot.x);
     newCenter.y = pivot.y + k * (center.y - pivot.y);
@@ -82,7 +87,7 @@ int main()
     printInfo(shapes, count, "BEFORE");
 
     point_t pivot;
-    double k;
+    double k = NAN;
 
     std::cout << "Enter pivot point (x y) and scale factor (k): ";
     if (!(std::cin >> pivot.x >> pivot.y >> k)) {
@@ -90,7 +95,7 @@ int main()
       return 1;
     }
 
-    char tail;
+    char tail = 0;
     while (std::cin.get(tail) && tail != '\n') {
       if (!std::isspace(static_cast< unsigned char >(tail))) {
         std::cerr << "ERROR: Unexpected characters after input.\n";

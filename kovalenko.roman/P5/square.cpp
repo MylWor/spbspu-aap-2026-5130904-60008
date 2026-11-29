@@ -1,4 +1,5 @@
 #include "square.hpp"
+#include "base-types.hpp"
 #include <stdexcept>
 
 namespace kovalenko {
