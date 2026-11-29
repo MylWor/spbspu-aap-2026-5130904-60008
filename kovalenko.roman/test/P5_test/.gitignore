@@ -1,0 +1,17 @@
+geometry
+geometry.exe
+*.exe
+*.out
+*.app
+*.o
+*.obj
+*.pch
+*.gch
+*.so
+*.dylib
+*.dll
+.vs/
+.vscode/
+*.vcxproj*
+*.sln
+*.user
